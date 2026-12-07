@@ -168,7 +168,8 @@ def main():
 
     # Split the genes into smaller groups and process them at the same
     # time to speed up the analysis. The script uses all CPUs reported
-    # by multiprocessing; check that this matches your HPC allocation.    num_chunks = mp.cpu_count()
+    # by multiprocessing; check that this matches your HPC allocation.    
+    num_chunks = mp.cpu_count()
     chunks = np.array_split(gene_df, num_chunks)
     pool = mp.Pool(num_chunks)
     try:
